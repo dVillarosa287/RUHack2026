@@ -61,7 +61,7 @@ David pastes sections 4 and 5 into the Chrome Web Store developer dashboard, on 
 - **alarms:** The "active recall" feature reminds the user to review a note after a delay they choose (5 minutes by default).
 - **webRequest:** Reads only the Content-Type header of pages the user opens, to open PDFs in the extension's own PDF viewer so they can be annotated. Nothing is changed, blocked or stored.
 - **Host permission `<all_urls>`:** The extension's purpose is annotating any web page the user reads, so its toolbar and highlights run on every site. It is also needed to take a screenshot of the visible tab when the user drags a screenshot area, and to fetch a page the user pastes into "Grow from link". The extension reads page text only where the user highlights it.
-- **Remote code:** No, the extension does not use remote code. (Dec 2026: the store flagged jsPDF's unused cdnjs script loader, violation "Blue Argon". `scripts/strip-remote-code.ts` now removes it at build time. Before every upload, `grep -rl cdnjs .output/chrome-mv3` must print nothing.)
+- **Remote code:** No, the extension does not use remote code. (Dec 2026: the store flagged jsPDF, which carried an unused script loader for cdnjs.cloudflare.com, violation "Blue Argon". jsPDF was replaced by pdf-lib, and `scripts/check-remote-code.ts` now fails every `npm run build` if the built extension would load a script, module, stylesheet or font from the internet. Never add a library that does; if the build fails with "Remote code found", replace the library rather than working around the check.)
 
 Broad host permissions mean an in-depth review that can take longer (days to a few weeks). Submit early.
 

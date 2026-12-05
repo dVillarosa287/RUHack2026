@@ -3,7 +3,7 @@ import { basename, resolve } from 'node:path';
 import { defineConfig } from 'wxt';
 import tailwindcss from '@tailwindcss/vite';
 import { trimPng } from './scripts/trim-art';
-import { stripRemoteCode } from './scripts/strip-remote-code';
+import { checkRemoteCode } from './scripts/check-remote-code';
 
 // The art teammates add to images/ (sprites, the frog, forest icons). The build crops the empty margin off each one and copies it
 // into the extension as a plain file (images embedded inside the content script would be blocked on sites with a
@@ -36,12 +36,13 @@ const PDFJS_FOLDERS = ['wasm', 'cmaps', 'standard_fonts', 'iccs'];
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   vite: () => ({
-    // stripRemoteCode: removes jsPDF's unused cdnjs script loader (Chrome Web Store bans remote code).
-    plugins: [tailwindcss(), stripRemoteCode()],
+    plugins: [tailwindcss()],
     // lib/theme/index.ts uses this list to know which art exists.
     define: { __ART_FILES__: JSON.stringify(ART_FILES) },
   }),
   hooks: {
+    // Fails the build if any file in it would load code from the internet (Chrome Web Store rule, scripts/check-remote-code.ts).
+    'build:done': (wxt) => checkRemoteCode(wxt.config.outDir),
     'build:publicAssets': (_wxt, files) => {
       const trimmedDir = resolve('.wxt', 'art-trimmed');
       for (const theme of THEMED_ART_FOLDERS) mkdirSync(resolve(trimmedDir, theme), { recursive: true });

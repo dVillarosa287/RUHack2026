@@ -503,8 +503,8 @@ Entry format:
 ### Data, AI and integration notes
 
 - [Dec 5] (Teobobeo99)
-  - Did: fixed Chrome Web Store warning "Blue Argon" (remotely hosted code). jsPDF (viewer PDF export) carried an unused loader for `cdnjs.cloudflare.com/.../pdfobject.min.js`. New Vite plugin `scripts/strip-remote-code.ts` (wired in `wxt.config.ts`) cuts that branch out of jsPDF at build time.
-  - Others can use / need to know: the build fails if a jsPDF update stops the cut from matching. Check a build with `grep -rl cdnjs .output/chrome-mv3` (must print nothing). Build, compile and check:theme pass; PDF export not yet clicked in Chrome.
+  - Did: fixed Chrome Web Store warning "Blue Argon" (remotely hosted code): jsPDF carried a loader for `cdnjs.cloudflare.com/.../pdfobject.min.js`. Replaced jsPDF with pdf-lib in `entrypoints/viewer/ForestExport.tsx` (same layout; characters Helvetica can't draw become "?"). New `scripts/check-remote-code.ts` runs after every build (`build:done` hook in `wxt.config.ts`) and fails it if any remote script, module, stylesheet or font is in the output.
+  - Others can use / need to know: don't add libraries that load code from a CDN; the build will stop with "Remote code found". Build, compile and check:theme pass; pdf-lib output checked in Node; Export > PDF not yet clicked in Chrome.
   - Need from someone else: David: upload a new zip (`npm run zip`) and submit it before the 30-day deadline.
 
 - [Oct 15, night] (roshan714)
