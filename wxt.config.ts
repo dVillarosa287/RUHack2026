@@ -3,6 +3,7 @@ import { basename, resolve } from 'node:path';
 import { defineConfig } from 'wxt';
 import tailwindcss from '@tailwindcss/vite';
 import { trimPng } from './scripts/trim-art';
+import { stripRemoteCode } from './scripts/strip-remote-code';
 
 // The art teammates add to images/ (sprites, the frog, forest icons). The build crops the empty margin off each one and copies it
 // into the extension as a plain file (images embedded inside the content script would be blocked on sites with a
@@ -35,7 +36,8 @@ const PDFJS_FOLDERS = ['wasm', 'cmaps', 'standard_fonts', 'iccs'];
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   vite: () => ({
-    plugins: [tailwindcss()],
+    // stripRemoteCode: removes jsPDF's unused cdnjs script loader (Chrome Web Store bans remote code).
+    plugins: [tailwindcss(), stripRemoteCode()],
     // lib/theme/index.ts uses this list to know which art exists.
     define: { __ART_FILES__: JSON.stringify(ART_FILES) },
   }),

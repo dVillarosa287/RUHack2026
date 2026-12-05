@@ -502,6 +502,11 @@ Entry format:
 
 ### Data, AI and integration notes
 
+- [Dec 5] (Teobobeo99)
+  - Did: fixed Chrome Web Store warning "Blue Argon" (remotely hosted code). jsPDF (viewer PDF export) carried an unused loader for `cdnjs.cloudflare.com/.../pdfobject.min.js`. New Vite plugin `scripts/strip-remote-code.ts` (wired in `wxt.config.ts`) cuts that branch out of jsPDF at build time.
+  - Others can use / need to know: the build fails if a jsPDF update stops the cut from matching. Check a build with `grep -rl cdnjs .output/chrome-mv3` (must print nothing). Build, compile and check:theme pass; PDF export not yet clicked in Chrome.
+  - Need from someone else: David: upload a new zip (`npm run zip`) and submit it before the 30-day deadline.
+
 - [Oct 15, night] (roshan714)
   - Did: Grow from link. `gemini.ts`: `MAX_IDEAS` 20, step 1 of the prompt asks for all the important information and to sort ideas into 2 to 5 themes with one sprite each, lily pads for quiz facts; `LINK_SCHEMA` ideas have a `sprite` enum (`LINK_IDEA_SPRITES`, no `fruitsprout`); `LinkIdea.sprite` is the raw string. `index.ts` `growFromLink` saves `idea.sprite` if it is in `LINK_IDEA_SPRITES`, else `LINK_SPRITE` (grass), with `spriteColorKey`, and no note when `!spriteTakesNote`.
   - Others can use / need to know: still one request; duplicates, anchors, roots and the result message unchanged. Compile and build pass; not tried with a real key. Test: a forest, "Grow from link", a long Wikipedia article; expect a few sprite groups plus lily pads, then the lily pads' quiz in QuizBar.
