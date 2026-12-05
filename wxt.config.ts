@@ -42,7 +42,10 @@ export default defineConfig({
   }),
   hooks: {
     // Fails the build if any file in it would load code from the internet (Chrome Web Store rule, scripts/check-remote-code.ts).
-    'build:done': (wxt) => checkRemoteCode(wxt.config.outDir),
+    // Skipped for `npm run dev`: there WXT loads the pages' scripts from its own dev server on localhost, which never ships.
+    'build:done': (wxt) => {
+      if (wxt.config.command === 'build') checkRemoteCode(wxt.config.outDir);
+    },
     'build:publicAssets': (_wxt, files) => {
       const trimmedDir = resolve('.wxt', 'art-trimmed');
       for (const theme of THEMED_ART_FOLDERS) mkdirSync(resolve(trimmedDir, theme), { recursive: true });
