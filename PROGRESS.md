@@ -502,6 +502,11 @@ Entry format:
 
 ### Data, AI and integration notes
 
+- [Dec 5] (Teobobeo99)
+  - Did: fixed Chrome Web Store warning "Blue Argon" (remotely hosted code): jsPDF carried a loader for `cdnjs.cloudflare.com/.../pdfobject.min.js`. Replaced jsPDF with pdf-lib in `entrypoints/viewer/ForestExport.tsx` (same layout; characters Helvetica can't draw become "?"). New `scripts/check-remote-code.ts` runs after every build (`build:done` hook in `wxt.config.ts`) and fails it if any remote script, module, stylesheet or font is in the output.
+  - Others can use / need to know: don't add libraries that load code from a CDN; the build will stop with "Remote code found". Build, compile and check:theme pass; pdf-lib output checked in Node; Export > PDF not yet clicked in Chrome.
+  - Need from someone else: David: upload a new zip (`npm run zip`) and submit it before the 30-day deadline.
+
 - [Oct 15, night] (roshan714)
   - Did: Grow from link. `gemini.ts`: `MAX_IDEAS` 20, step 1 of the prompt asks for all the important information and to sort ideas into 2 to 5 themes with one sprite each, lily pads for quiz facts; `LINK_SCHEMA` ideas have a `sprite` enum (`LINK_IDEA_SPRITES`, no `fruitsprout`); `LinkIdea.sprite` is the raw string. `index.ts` `growFromLink` saves `idea.sprite` if it is in `LINK_IDEA_SPRITES`, else `LINK_SPRITE` (grass), with `spriteColorKey`, and no note when `!spriteTakesNote`.
   - Others can use / need to know: still one request; duplicates, anchors, roots and the result message unchanged. Compile and build pass; not tried with a real key. Test: a forest, "Grow from link", a long Wikipedia article; expect a few sprite groups plus lily pads, then the lily pads' quiz in QuizBar.

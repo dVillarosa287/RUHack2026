@@ -7,7 +7,7 @@ Wildernotes includes the following open-source software and fonts. Each is used 
 | React, React DOM | MIT | https://github.com/facebook/react |
 | React Flow (`@xyflow/react`) | MIT | https://github.com/xyflow/xyflow |
 | d3-force | ISC | https://github.com/d3/d3-force |
-| jsPDF (and its dependencies fflate, fast-png) | MIT | https://github.com/parallax/jsPDF |
+| pdf-lib (and its dependencies `@pdf-lib/standard-fonts`, `@pdf-lib/upng` (MIT), pako (MIT and Zlib), tslib (0BSD)) | MIT | https://github.com/Hopding/pdf-lib |
 | docx | MIT | https://github.com/dolanmiu/docx |
 | PDF.js (`pdfjs-dist`), including its cmaps, standard fonts, color profiles and WebAssembly decoders | Apache License 2.0 | https://github.com/mozilla/pdf.js |
 | Tailwind CSS | MIT | https://github.com/tailwindlabs/tailwindcss |
